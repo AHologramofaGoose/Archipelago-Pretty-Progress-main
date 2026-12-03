@@ -24,7 +24,7 @@ This program does not play the game or send location checks. For self-hosted ser
 - Native/WebSocket rooms also open a transparent Text Client overlay for checks, hints, and chat (join/leave hidden)
 
 ## Usage
-Download the latest release for your platform from the [releases page](https://github.com/GirambQuamb/Archipelago-Pretty-Progress/releases), extract `Pretty_Progress_x.x.x.zip`, and run the executable ensuring it is in the same folder as `Pretty Progress.pck`.
+Download the latest release for your platform from the [releases page](https://github.com/AHologramofaGoose/Archipelago-Pretty-Progress-main/releases), extract `Pretty_Progress_x.x.x.zip`, and run the executable ensuring it is in the same folder as `Pretty Progress.pck`.
 
 This will launch the `PPLauncher` window, in which you can paste a public Archipelago room URL or a self-hosted server address and configure options. The launcher can be resized.
 
