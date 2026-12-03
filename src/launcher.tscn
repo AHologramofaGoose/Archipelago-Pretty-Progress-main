@@ -1,0 +1,547 @@
+[gd_scene format=3 uid="uid://cxie1vei3w84u"]
+
+[ext_resource type="Shader" uid="uid://dy2oqw7mip222" path="res://stripes.gdshader" id="1_35oy0"]
+[ext_resource type="Script" uid="uid://b6npyi10pruty" path="res://launcher.gd" id="1_e8q7a"]
+[ext_resource type="Script" uid="uid://dca08o6wjlxjo" path="res://color_picking.gd" id="2_uy6ji"]
+[ext_resource type="Theme" uid="uid://c743ogdx0ymj5" path="res://Themes/Not Jam Mono Clean.tres" id="4_uy6ji"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88lnb"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjcl2"]
+shader = ExtResource("1_35oy0")
+shader_parameter/color_gap = Color(0.25098, 1, 0.25098, 1)
+shader_parameter/color_stripe = Color(7.21961e-08, 0.672275, 9.62615e-07, 1)
+shader_parameter/divisions = 15.0
+shader_parameter/stripe_bias = 2.0
+shader_parameter/speed = 0.04
+shader_parameter/angle = 0.1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uy6ji"]
+bg_color = Color(0.194349, 0.194349, 0.194349, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_textclient_panel"]
+bg_color = Color(0.08, 0.09, 0.11, 0.72)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Launcher" type="Control" unique_id=536517474 node_paths=PackedStringArray("http_request", "timer", "display_selection", "url_lineedit", "slot_name_lineedit", "server_password_lineedit", "color_picker_1", "color_picker_2", "color_reset_button", "percentage_toggle", "completed_toggle", "launch_button", "progress_window", "display_parent_a", "display_parent_b", "display_text_a", "display_text_b", "progress_bar_a", "progress_bar_b", "display_error", "text_client_window", "text_client_log")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e8q7a")
+http_request = NodePath("HTTP Request")
+timer = NodePath("Single Game Window/Timer")
+display_selection = NodePath("Options/Display Mode/Slot Display Mode Button")
+url_lineedit = NodePath("Options/URL/URL Line")
+slot_name_lineedit = NodePath("Options/URL/Slot Name Line")
+server_password_lineedit = NodePath("Options/URL/Server Password Line")
+color_picker_1 = NodePath("Options/Color Picking/Color Picker 1")
+color_picker_2 = NodePath("Options/Color Picking/Color Picker 2")
+color_reset_button = NodePath("Options/Color Picking/Reset Button")
+percentage_toggle = NodePath("Options/Toggles/Percentage Check")
+completed_toggle = NodePath("Options/Toggles/Completed Games Check")
+launch_button = NodePath("Launch Button")
+progress_window = NodePath("Single Game Window")
+display_parent_a = NodePath("Single Game Window/Display Panel/Display Parent/Display Parent A")
+display_parent_b = NodePath("Single Game Window/Display Panel B/Display Parent B Container/Display Parent B")
+display_text_a = NodePath("Single Game Window/Display Panel/Display Parent/Display Parent A/Text A")
+display_text_b = NodePath("Single Game Window/Display Panel B/Display Parent B Container/Display Parent B/Text B")
+progress_bar_a = NodePath("Single Game Window/Display Panel/Display Parent/Display Parent A/Progress Bar A")
+progress_bar_b = NodePath("Single Game Window/Display Panel B/Display Parent B Container/Display Parent B/Progress Bar B")
+display_error = NodePath("Single Game Window/Error")
+text_client_window = NodePath("Text Client Window")
+text_client_log = NodePath("Text Client Window/Root/Layout/Log Panel/Message Log")
+title_eggs = Array[String](["Sent Structure Compass (My Heart)", "Giving Guards Tea Since 2004", "chrisWOW chrisWOW chrisWOW", "Downgraded to Allow Full Gold Jumps", "Still Waiting for Oak's Parcel", "BK'd Until You Get the Spade Key", "Dying to Reznor Since 1990", "Sending Death Links at Inopportune Moments", "Sending Hardmode Way Too Early", "You Know Why They Call Him Trinexx?", "Won't Stop BLJing Out of Logic", "Enabling Grasssanity", "Glitching Into Richard's Backyard", "Bomb Triggering the Egg", "Updating an apworld Without Telling the Host", "Please Don't Make Me Do Dive Checks", "Wait, Where Do I Buy Poke Balls Now?", "Currently Headed Away From the Thing You Need"])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=809580569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105, 0.12, 0.15, 1)
+
+[node name="Options" type="Control" parent="." unique_id=975460146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="URL" type="Control" parent="Options" unique_id=631135292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="URL Line" type="LineEdit" parent="Options/URL" unique_id=777971901]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 12.0
+offset_right = -8.0
+offset_bottom = 52.0
+placeholder_text = "ws://192.168.1.20:38281 or https://archipelago.gg/room/<code>"
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="URL Info" type="RichTextLabel" parent="Options/URL" unique_id=203708447]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 152.0
+offset_bottom = 48.0
+bbcode_enabled = true
+text = "[b]ROOM URL:[/b]"
+
+[node name="Slot Name Line" type="LineEdit" parent="Options/URL" unique_id=203708448]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 54.0
+offset_right = -8.0
+offset_bottom = 84.0
+placeholder_text = "Player name to pin (required for a native server)"
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="Slot Name Info" type="RichTextLabel" parent="Options/URL" unique_id=203708449]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 54.0
+offset_right = 152.0
+offset_bottom = 84.0
+bbcode_enabled = true
+text = "[b]SLOT NAME:[/b]"
+
+[node name="Server Password Line" type="LineEdit" parent="Options/URL" unique_id=203708450]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 88.0
+offset_right = -8.0
+offset_bottom = 118.0
+placeholder_text = "Optional server password (not saved)"
+context_menu_enabled = false
+emoji_menu_enabled = false
+secret = true
+
+[node name="Server Password Info" type="RichTextLabel" parent="Options/URL" unique_id=203708451]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 88.0
+offset_right = 152.0
+offset_bottom = 118.0
+bbcode_enabled = true
+text = "[b]PASSWORD:[/b]"
+
+[node name="Display Mode" type="Control" parent="Options" unique_id=134822295]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Slot Display Mode Button" type="MenuButton" parent="Options/Display Mode" unique_id=70783261]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 132.0
+offset_right = 232.0
+offset_bottom = 172.0
+text = "Display Slots As:"
+flat = false
+item_count = 3
+popup/item_0/text = "Player Names"
+popup/item_0/checkable = 2
+popup/item_0/checked = true
+popup/item_0/id = 0
+popup/item_1/text = "Game Names"
+popup/item_1/checkable = 2
+popup/item_1/id = 1
+popup/item_2/text = "Player + Game"
+popup/item_2/checkable = 2
+popup/item_2/id = 2
+
+[node name="Color Picking" type="Control" parent="Options" unique_id=1996754454 node_paths=PackedStringArray("progress_preview", "color_picker_a", "color_picker_b")]
+anchors_preset = 0
+offset_left = 620.0
+offset_top = 130.0
+offset_right = 788.0
+offset_bottom = 210.0
+pivot_offset = Vector2(0, -64)
+mouse_filter = 2
+script = ExtResource("2_uy6ji")
+progress_preview = NodePath("Progress Bar Preview/Progress Bar")
+color_picker_a = NodePath("Color Picker 1")
+color_picker_b = NodePath("Color Picker 2")
+
+[node name="Color Picker 1" type="ColorPickerButton" parent="Options/Color Picking" unique_id=1800512753]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.25098, 1, 0.25098, 1)
+edit_alpha = false
+
+[node name="Color Picker 2" type="ColorPickerButton" parent="Options/Color Picking" unique_id=2098833137]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 72.0
+offset_bottom = 32.0
+color = Color(0, 0.670588, 0, 1)
+edit_alpha = false
+
+[node name="Shadow Preview" type="Panel" parent="Options/Color Picking" unique_id=2094255176]
+clip_children = 1
+layout_mode = 0
+offset_left = 17.0
+offset_top = 43.0
+offset_right = 185.0
+offset_bottom = 83.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_88lnb")
+
+[node name="Progress Bar" type="ColorRect" parent="Options/Color Picking/Shadow Preview" unique_id=19658159]
+layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Progress Bar Preview" type="Panel" parent="Options/Color Picking" unique_id=155277243]
+clip_children = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 184.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_88lnb")
+
+[node name="Progress Bar" type="ColorRect" parent="Options/Color Picking/Progress Bar Preview" unique_id=231185891]
+material = SubResource("ShaderMaterial_kjcl2")
+layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 40.0
+color = Color(0, 1, 0.166667, 1)
+metadata/_edit_lock_ = true
+
+[node name="Reset Button" type="Button" parent="Options/Color Picking" unique_id=1184655052]
+layout_mode = 0
+offset_left = 80.0
+offset_right = 168.0
+offset_bottom = 32.0
+text = "RESET"
+
+[node name="Toggles" type="Control" parent="Options" unique_id=1516910639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Percentage Check" type="CheckBox" parent="Options/Toggles" unique_id=1065614821]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 132.0
+offset_right = 296.0
+offset_bottom = 156.0
+text = "Show Checks as Percentage"
+
+[node name="Completed Games Check" type="CheckBox" parent="Options/Toggles" unique_id=1315364324]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 160.0
+offset_right = 296.0
+offset_bottom = 184.0
+text = "Hide Completed Slots"
+
+[node name="Font Button" type="Button" parent="Options" unique_id=22450022]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 132.0
+offset_right = 612.0
+offset_bottom = 168.0
+text = "CHOOSE FONT"
+
+[node name="Font Reset Button" type="Button" parent="Options" unique_id=22450023]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 172.0
+offset_right = 612.0
+offset_bottom = 208.0
+text = "DEFAULT FONT"
+
+[node name="Alternate Font Button" type="Button" parent="Options" unique_id=22450024]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 212.0
+offset_right = 612.0
+offset_bottom = 248.0
+text = "SPELUNKER FONT"
+
+[node name="Chat Options" type="Control" parent="Options" unique_id=22450030]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 252.0
+offset_right = 612.0
+offset_bottom = 284.0
+
+[node name="Font Size Label" type="Label" parent="Options/Chat Options" unique_id=22450035]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 112.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+text = "Font Size"
+
+[node name="Font Size" type="SpinBox" parent="Options/Chat Options" unique_id=22450031]
+layout_mode = 0
+offset_left = 112.0
+offset_right = 184.0
+offset_bottom = 32.0
+tooltip_text = "Font size of the chat text"
+min_value = 8.0
+max_value = 72.0
+step = 1.0
+value = 16.0
+rounded = true
+
+[node name="Padding Label" type="Label" parent="Options/Chat Options" unique_id=22450036]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 4.0
+offset_right = 312.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+text = "Text Padding"
+
+[node name="Padding" type="SpinBox" parent="Options/Chat Options" unique_id=22450033]
+layout_mode = 0
+offset_left = 312.0
+offset_right = 384.0
+offset_bottom = 32.0
+tooltip_text = "Space around the chat text"
+min_value = 0.0
+max_value = 64.0
+step = 1.0
+value = 0.0
+rounded = true
+
+[node name="Launch Button" type="Button" parent="." unique_id=2140377048]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 290.0
+offset_right = -8.0
+offset_bottom = 424.0
+theme_override_font_sizes/font_size = 54
+text = "CONNECT"
+
+[node name="HTTP Request" type="HTTPRequest" parent="." unique_id=1461350866]
+
+[node name="Font Dialog" type="FileDialog" parent="." unique_id=22450021]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.ttf ; TrueType fonts", "*.otf ; OpenType fonts")
+
+[node name="Single Game Window" type="Window" parent="." unique_id=881483944]
+auto_translate_mode = 1
+transparent_bg = true
+title = "Pretty Progress"
+initial_position = 1
+size = Vector2i(1080, 170)
+visible = false
+unresizable = true
+transparent = true
+
+[node name="Timer" type="Timer" parent="Single Game Window" unique_id=1971834664]
+wait_time = 15.0
+one_shot = true
+
+[node name="Shadow" type="PanelContainer" parent="Single Game Window" unique_id=361947482]
+clip_children = 2
+offset_left = 43.0
+offset_top = 33.0
+offset_right = 1043.0
+offset_bottom = 73.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_88lnb")
+
+[node name="Display Panel" type="PanelContainer" parent="Single Game Window" unique_id=456282722]
+clip_children = 2
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 1040.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uy6ji")
+
+[node name="Display Parent" type="Control" parent="Single Game Window/Display Panel" unique_id=1487591985]
+layout_mode = 2
+
+[node name="Display Parent A" type="Control" parent="Single Game Window/Display Panel/Display Parent" unique_id=979104394]
+anchors_preset = 0
+offset_left = -40.0
+offset_top = -30.0
+offset_bottom = 10.0
+
+[node name="Progress Bar A" type="ColorRect" parent="Single Game Window/Display Panel/Display Parent/Display Parent A" unique_id=584579609]
+material = SubResource("ShaderMaterial_kjcl2")
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 1040.0
+offset_bottom = 70.0
+color = Color(0, 1, 0.166667, 1)
+
+[node name="Text A" type="RichTextLabel" parent="Single Game Window/Display Panel/Display Parent/Display Parent A" unique_id=920745817]
+clip_contents = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 34.0
+offset_right = 1024.0
+offset_bottom = 65.0
+theme = ExtResource("4_uy6ji")
+bbcode_enabled = true
+text = "[center]Total Checks: 20/1049[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="Shadow B" type="PanelContainer" parent="Single Game Window" unique_id=456282723]
+clip_children = 2
+offset_left = 43.0
+offset_top = 103.0
+offset_right = 1043.0
+offset_bottom = 143.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_88lnb")
+
+[node name="Display Panel B" type="PanelContainer" parent="Single Game Window" unique_id=456282724]
+clip_children = 2
+offset_left = 40.0
+offset_top = 100.0
+offset_right = 1040.0
+offset_bottom = 140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uy6ji")
+
+[node name="Display Parent B Container" type="Control" parent="Single Game Window/Display Panel B" unique_id=171404273]
+layout_mode = 2
+
+[node name="Display Parent B" type="Control" parent="Single Game Window/Display Panel B/Display Parent B Container" unique_id=171404272]
+anchors_preset = 0
+offset_left = -40.0
+offset_top = -100.0
+offset_bottom = -60.0
+
+[node name="Progress Bar B" type="ColorRect" parent="Single Game Window/Display Panel B/Display Parent B Container/Display Parent B" unique_id=1431260476]
+material = SubResource("ShaderMaterial_kjcl2")
+layout_mode = 0
+offset_left = 40.0
+offset_top = 100.0
+offset_right = 1040.0
+offset_bottom = 140.0
+color = Color(0, 1, 0.166667, 1)
+
+[node name="Text B" type="RichTextLabel" parent="Single Game Window/Display Panel B/Display Parent B Container/Display Parent B" unique_id=898712930]
+clip_contents = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 104.0
+offset_right = 1024.0
+offset_bottom = 135.0
+theme = ExtResource("4_uy6ji")
+bbcode_enabled = true
+text = "[center]Total Checks: 20/1049[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="Error" type="ColorRect" parent="Single Game Window" unique_id=995026227]
+visible = false
+offset_left = -16.0
+offset_top = -10.0
+offset_right = 1112.0
+offset_bottom = 160.0
+color = Color(1, 0, 0, 1)
+
+[node name="Error Text" type="RichTextLabel" parent="Single Game Window/Error" unique_id=912716281]
+clip_contents = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 48.0
+offset_right = 1024.0
+offset_bottom = 126.0
+theme = ExtResource("4_uy6ji")
+bbcode_enabled = true
+text = "[center]ROOM ERROR - CLOSE THIS WINDOW AND TRY AGAIN[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="Text Client Window" type="Window" parent="." unique_id=881483945]
+auto_translate_mode = 1
+transparent_bg = true
+title = "Pretty Progress Text Client"
+initial_position = 2
+size = Vector2i(720, 420)
+visible = false
+transparent = true
+
+[node name="Root" type="MarginContainer" parent="Text Client Window" unique_id=881483946]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Layout" type="VBoxContainer" parent="Text Client Window/Root" unique_id=881483947]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Log Panel" type="PanelContainer" parent="Text Client Window/Root/Layout" unique_id=881483948]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_textclient_panel")
+
+[node name="Message Log" type="RichTextLabel" parent="Text Client Window/Root/Layout/Log Panel" unique_id=881483949]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+theme = ExtResource("4_uy6ji")
+theme_override_colors/default_color = Color(0.92, 0.94, 0.96, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+scroll_active = false
+scroll_following = true
+selection_enabled = true
+
+[connection signal="color_changed" from="Options/Color Picking/Color Picker 1" to="Options/Color Picking" method="_on_color_picker_1_color_changed"]
+[connection signal="color_changed" from="Options/Color Picking/Color Picker 2" to="Options/Color Picking" method="_on_color_picker_2_color_changed"]
+[connection signal="pressed" from="Options/Color Picking/Reset Button" to="Options/Color Picking" method="_on_reset_button_pressed"]
+[connection signal="pressed" from="Launch Button" to="." method="_on_launch_button_pressed"]
+[connection signal="close_requested" from="Single Game Window" to="." method="_on_single_game_window_close_requested"]
+[connection signal="timeout" from="Single Game Window/Timer" to="." method="_on_timer_timeout"]
+[connection signal="close_requested" from="Text Client Window" to="." method="_on_text_client_window_close_requested"]
